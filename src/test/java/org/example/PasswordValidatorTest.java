@@ -396,7 +396,7 @@ class PasswordValidatorTest {
     void isValid_shouldReturnFalse_whenPasswordIsTooShort() {
         //GIVEN
         boolean expected = false;
-        String password = "Abc1def";
+        String password = "Abc1de!";
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -405,14 +405,14 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertFalse(PasswordValidator.isValid("Abc1def"));
+        // assertFalse(PasswordValidator.isValid("Abc1de!"));
     }
 
     @Test
     void isValid_shouldReturnFalse_whenPasswordHasNoDigits() {
         //GIVEN
         boolean expected = false;
-        String password = "Abcdefgh";
+        String password = "Abcdefg!";
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -421,14 +421,14 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertFalse(PasswordValidator.isValid("Abcdefgh"));
+        // assertFalse(PasswordValidator.isValid("Abcdefg!"));
     }
 
     @Test
     void isValid_shouldReturnFalse_whenPasswordHasNoUppercase() {
         //GIVEN
         boolean expected = false;
-        String password = "abcdefg1";
+        String password = "abcdef1!";
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -437,14 +437,14 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertFalse(PasswordValidator.isValid("abcdefg1"));
+        // assertFalse(PasswordValidator.isValid("abcdef1!"));
     }
 
     @Test
     void isValid_shouldReturnFalse_whenPasswordHasNoLowercase() {
         //GIVEN
         boolean expected = false;
-        String password = "ABCDEFG1";
+        String password = "ABCDEF1!";
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -453,7 +453,7 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertFalse(PasswordValidator.isValid("ABCDEFG1"));
+        // assertFalse(PasswordValidator.isValid("ABCDEF1!"));
     }
 
     @Test
@@ -476,7 +476,7 @@ class PasswordValidatorTest {
     void isValid_shouldReturnTrue_whenPasswordMeetsAllCriteria() {
         //GIVEN
         boolean expected = true;
-        String password = "Abcdef1g";
+        String password = "Abcdef1g!";
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -485,14 +485,14 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertTrue(PasswordValidator.isValid("Abcdef1g"));
+        // assertTrue(PasswordValidator.isValid("Abcdef1g!"));
     }
 
     @Test
     void isValid_shouldReturnTrue_whenPasswordIsVeryLongAndValid() {
         //GIVEN
         boolean expected = true;
-        String password = "Abc1".repeat(25);
+        String password = "Abc1!".repeat(20);
 
         //WHEN
         boolean actual = PasswordValidator.isValid(password);
@@ -501,7 +501,7 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
 
         // Kurzvariante
-        // assertTrue(PasswordValidator.isValid("Abc1".repeat(250)));
+        // assertTrue(PasswordValidator.isValid("Abc1!".repeat(250)));
     }
 
     @Test
@@ -518,6 +518,22 @@ class PasswordValidatorTest {
 
         // Kurzvariante
         // assertFalse(PasswordValidator.isValid(null));
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_whenPasswordHasNoSpecialChar() {
+        //GIVEN
+        boolean expected = false;
+        String password = "Abcdef1g";
+
+        //WHEN
+        boolean actual = PasswordValidator.isValid(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.isValid("Abcdef1g"));
     }
 
 }
