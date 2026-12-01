@@ -69,6 +69,8 @@ public final class PasswordValidator {
 
     //public static boolean containsSpecialChar(String password, String allowed)
 
-    //public static boolean isValid(String password)
+    public static boolean isValid(String password) {
+        return true;
+    }
 
 }
