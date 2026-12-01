@@ -92,6 +92,7 @@ class PasswordValidatorTest {
         // assertFalse(PasswordValidator.hasMinLength(null, 8));
     }
 
+
     //containsDigit Tests----------------------------------------------------
     @Test
     void containsDigit_shouldReturnFalse_whenPasswordHasNoDigits() {
@@ -157,14 +158,81 @@ class PasswordValidatorTest {
         // assertTrue(PasswordValidator.containsDigit("12345678"));
     }
 
+
     //containsUpperAndLower Tests----------------------------------------------------
+    @Test
+    void containsUpperAndLower_shouldReturnFalse_whenPasswordHasOnlyUppercase() {
+        //GIVEN
+        boolean expected = false;
+        String password = "ABCDEFGH";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsUpperAndLower("ABCDEFGH"));
+    }
+
+    @Test
+    void containsUpperAndLower_shouldReturnFalse_whenPasswordHasOnlyLowercase() {
+        //GIVEN
+        boolean expected = false;
+        String password = "abcdefgh";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsUpperAndLower("abcdefgh"));
+    }
+
+    @Test
+    void containsUpperAndLower_shouldReturnTrue_whenPasswordHasUpperAndLowercase() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Abcdefgh";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsUpperAndLower("Abcdefgh"));
+    }
+
+    @Test
+    void containsUpperAndLower_shouldReturnFalse_whenPasswordHasOnlyOneLetter() {
+        //GIVEN
+        boolean expected = false;
+        String password = "A";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsUpperAndLower("A"));
+    }
 
 
     //isCommonPassword Tests----------------------------------------------------
 
 
+
     //containsSpecialChar Tests----------------------------------------------------
 
 
+
     //isValid Tests----------------------------------------------------
+
 }
