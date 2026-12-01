@@ -226,11 +226,120 @@ class PasswordValidatorTest {
 
 
     //isCommonPassword Tests----------------------------------------------------
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenPasswordIsPassword() {
+        //GIVEN
+        boolean expected = true;
+        String password = "password";
 
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword("password"));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenPasswordIsPasswort1() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Passwort1";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword("Passwort1"));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenPasswordIs12345678() {
+        //GIVEN
+        boolean expected = true;
+        String password = "12345678";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword("12345678"));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenPasswordIsAa345678() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Aa345678";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword("Aa345678"));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenCommonPasswordIsUppercase() {
+        //GIVEN
+        boolean expected = true;
+        String password = "PASSWORD";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword("PASSWORD"));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrue_whenCommonPasswordHasOuterSpaces() {
+        //GIVEN
+        boolean expected = true;
+        String password = " password ";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isCommonPassword(" password "));
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnFalse_whenPasswordIsNotInCommonList() {
+        //GIVEN
+        boolean expected = false;
+        String password = "Abcdef1g";
+
+        //WHEN
+        boolean actual = PasswordValidator.isCommonPassword(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.isCommonPassword("Abcdef1g"));
+    }
 
 
     //containsSpecialChar Tests----------------------------------------------------
-
 
 
     //isValid Tests----------------------------------------------------

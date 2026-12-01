@@ -52,7 +52,9 @@ public final class PasswordValidator {
         return hasUpper && hasLower;
     }
 
-    //public static boolean isCommonPassword(String password)
+    public static boolean isCommonPassword(String password) {
+        return false;
+    }
 
     //public static boolean containsSpecialChar(String password, String allowed)
 
