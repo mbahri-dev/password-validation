@@ -14,7 +14,7 @@ public class Main {
             ValidationResult result = PasswordValidator.validate(password);
 
             if (result.isValid()) {
-                System.out.println("Das Passwort erfüllt alle Kriterien:");
+                System.out.println("Das Passwort erfüllt alle Kriterien");
                 break;
             } else {
                 System.out.println("Das Passwort erfüllt nicht alle Kriterien!");
