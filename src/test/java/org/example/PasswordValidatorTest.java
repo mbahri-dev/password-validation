@@ -93,4 +93,67 @@ class PasswordValidatorTest {
     }
 
     //METHODENNAME Tests----------------------------------------------------
+    @Test
+    void containsDigit_shouldReturnFalse_whenPasswordHasNoDigits() {
+        //GIVEN
+        boolean expected = false;
+        String password = "Abcdefgh";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsDigit(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsDigit("Abcdefgh"));
+    }
+
+    @Test
+    void containsDigit_shouldReturnTrue_whenPasswordHasOneDigit() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Abcdefg1";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsDigit(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsDigit("Abcdefg1"));
+    }
+
+    @Test
+    void containsDigit_shouldReturnTrue_whenPasswordHasMultipleDigits() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Abcd1234";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsDigit(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsDigit("Abcd1234"));
+    }
+
+    @Test
+    void containsDigit_shouldReturnTrue_whenPasswordContainsOnlyDigits() {
+        //GIVEN
+        boolean expected = true;
+        String password = "12345678";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsDigit(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsDigit("12345678"));
+    }
 }

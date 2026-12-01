@@ -9,16 +9,16 @@ public final class PasswordValidator {
         return password.length() >= min;
     }
 
-    //public static boolean containsDigit(String password);
+    public static boolean containsDigit(String password) {
+        return true;
+    }
 
-    //public static boolean containsUpperAndLower(String password);
+    //public static boolean containsUpperAndLower(String password)
 
-    //public static boolean isCommonPassword(String password); // kleine interne Liste
+    //public static boolean isCommonPassword(String password)
 
-    // Bonus:
-    //public static boolean containsSpecialChar(String password, String allowed);
+    //public static boolean containsSpecialChar(String password, String allowed)
 
-    // Optionale Gesamtsicht:
-    //public static boolean isValid(String password); // nutzt die obenstehenden Checks
+    //public static boolean isValid(String password)
 
 }
