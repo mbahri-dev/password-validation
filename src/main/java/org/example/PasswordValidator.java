@@ -8,6 +8,7 @@ public final class PasswordValidator {
 
     private static final int MIN_PASSWORD_LENGTH = 8;
     private static final String ALLOWED_SPECIAL_CHARS = "!@#$%^&*?_-+";
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     //Checks & Requirements
     public static boolean hasMinLength(String password, int min) {
@@ -135,15 +136,13 @@ public final class PasswordValidator {
 
         String allChars = uppercase + lowercase + digits + allowedSpecials;
 
-        SecureRandom random = new SecureRandom();
-
         String password;
 
         do {
-            StringBuilder builder = new StringBuilder();
+            StringBuilder builder = new StringBuilder(length);
 
             for (int i = 0; i < length; i++) {
-                int randomIndex = random.nextInt(allChars.length());
+                int randomIndex = RANDOM.nextInt(allChars.length());
                 char randomChar = allChars.charAt(randomIndex);
 
                 builder.append(randomChar);
