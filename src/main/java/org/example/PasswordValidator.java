@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.Locale;
+
 public final class PasswordValidator {
 
     public static boolean hasMinLength(String password, int min) {
@@ -53,6 +55,20 @@ public final class PasswordValidator {
     }
 
     public static boolean isCommonPassword(String password) {
+        if (password == null) {
+            return false;
+        }
+
+        String[] commonPasswords = {"password", "passwort1", "12345678", "aa345678"};
+
+        String normalizedPassword = password.trim().toLowerCase(Locale.ROOT);
+
+        for (String commonPassword : commonPasswords) {
+            if (normalizedPassword.equals(commonPassword)) {
+                return true;
+            }
+        }
+
         return false;
     }
 
