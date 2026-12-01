@@ -536,4 +536,60 @@ class PasswordValidatorTest {
         // assertFalse(PasswordValidator.isValid("Abcdef1g"));
     }
 
+
+    //generateSecurePassword Tests----------------------------------------------------
+    @Test
+    void generateSecurePassword_shouldReturnCorrectLength_whenLengthIsTwelve() {
+        //GIVEN
+        int expected = 12;
+        int length = 12;
+        String allowedSpecials = "!@#$%^&*?_-+";
+
+        //WHEN
+        String password = PasswordValidator.generateSecurePassword(length, allowedSpecials);
+        int actual = password.length();
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertEquals(12, PasswordValidator.generateSecurePassword(12, "!@#$%^&*?_-+").length());
+    }
+
+    @Test
+    void generateSecurePassword_shouldReturnValidPassword_whenLengthIsEight() {
+        //GIVEN
+        boolean expected = true;
+        int length = 8;
+        String allowedSpecials = "!@#$%^&*?_-+";
+
+        //WHEN
+        String password = PasswordValidator.generateSecurePassword(length, allowedSpecials);
+        boolean actual = PasswordValidator.isValid(password);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.isValid(PasswordValidator.generateSecurePassword(8, "!@#$%^&*?_-+")));
+    }
+
+    @Test
+    void generateSecurePassword_shouldContainAllowedSpecialChar_whenOnlyExclamationMarkIsAllowed() {
+        //GIVEN
+        boolean expected = true;
+        int length = 12;
+        String allowedSpecials = "!";
+
+        //WHEN
+        String password = PasswordValidator.generateSecurePassword(length, allowedSpecials);
+        boolean actual = PasswordValidator.containsSpecialChar(password, allowedSpecials);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsSpecialChar(PasswordValidator.generateSecurePassword(12, "!"), "!"));
+    }
+
 }

@@ -8,6 +8,7 @@ public final class PasswordValidator {
     private static final int MIN_PASSWORD_LENGTH = 8;
     private static final String ALLOWED_SPECIAL_CHARS = "!@#$%^&*?_-+";
 
+    //Checks & Requirements
     public static boolean hasMinLength(String password, int min) {
         if (password == null) {
             return false;
@@ -108,6 +109,12 @@ public final class PasswordValidator {
         }
 
         return true;
+    }
+
+
+    //Password Generator
+    public static String generateSecurePassword(int length, String allowedSpecials) {
+        return "";
     }
 
 }
