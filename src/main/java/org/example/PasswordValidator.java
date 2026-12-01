@@ -2,6 +2,7 @@ package org.example;
 
 import java.util.Locale;
 import java.util.Set;
+import java.security.SecureRandom;
 
 public final class PasswordValidator {
 
@@ -114,7 +115,45 @@ public final class PasswordValidator {
 
     //Password Generator
     public static String generateSecurePassword(int length, String allowedSpecials) {
-        return "";
+        if (length < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException("Password length is too short");
+        }
+
+        if (allowedSpecials == null || allowedSpecials.isEmpty()) {
+            throw new IllegalArgumentException("Special characters are required");
+        }
+
+        for (char c : allowedSpecials.toCharArray()) {
+            if (ALLOWED_SPECIAL_CHARS.indexOf(c) == -1) {
+                throw new IllegalArgumentException("Invalid special character");
+            }
+        }
+
+        String uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String lowercase = "abcdefghijklmnopqrstuvwxyz";
+        String digits = "0123456789";
+
+        String allChars = uppercase + lowercase + digits + allowedSpecials;
+
+        SecureRandom random = new SecureRandom();
+
+        String password;
+
+        do {
+            StringBuilder builder = new StringBuilder();
+
+            for (int i = 0; i < length; i++) {
+                int randomIndex = random.nextInt(allChars.length());
+                char randomChar = allChars.charAt(randomIndex);
+
+                builder.append(randomChar);
+            }
+
+            password = builder.toString();
+
+        } while (!isValid(password));
+
+        return password;
     }
 
 }
