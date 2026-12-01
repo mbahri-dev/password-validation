@@ -2,6 +2,8 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordValidatorTest {
@@ -592,4 +594,71 @@ class PasswordValidatorTest {
         // assertTrue(PasswordValidator.containsSpecialChar(PasswordValidator.generateSecurePassword(12, "!"), "!"));
     }
 
+    //validate Tests----------------------------------------------------
+    @Test
+    void validate_shouldReturnNoReasons_whenPasswordIsValid() {
+        //GIVEN
+        List<String> expected = List.of();
+        String password = "Abcdef1g!";
+
+        //WHEN
+        ValidationResult result = PasswordValidator.validate(password);
+        List<String> actual = result.getReasons();
+
+        //THEN
+        assertEquals(expected, actual);
+        assertTrue(result.isValid());
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.validate("Abcdef1g!").isValid());
+        // assertEquals(List.of(), PasswordValidator.validate("Abcdef1g!").getReasons());
+    }
+
+    @Test
+    void validate_shouldReturnMultipleReasons_whenPasswordIsInvalid() {
+        //GIVEN
+        List<String> expected = List.of(
+                "Passwort ist zu kurz.",
+                "Mindestens eine Ziffer fehlt.",
+                "Mindestens ein Großbuchstabe fehlt.",
+                "Mindestens ein Sonderzeichen fehlt."
+        );
+
+        String password = "abc";
+
+        //WHEN
+        ValidationResult result = PasswordValidator.validate(password);
+        List<String> actual = result.getReasons();
+
+        //THEN
+        assertEquals(expected, actual);
+        assertFalse(result.isValid());
+
+        // Kurzvariante
+        // assertEquals(expected, PasswordValidator.validate("abc").getReasons());
+        // assertFalse(PasswordValidator.validate("abc").isValid());
+    }
+
+    @Test
+    void validate_shouldReturnReasons_whenPasswordIsCommonAndHasNoSpecialChar() {
+        //GIVEN
+        List<String> expected = List.of(
+                "Passwort ist zu häufig.",
+                "Mindestens ein Sonderzeichen fehlt."
+        );
+
+        String password = "Passwort1";
+
+        //WHEN
+        ValidationResult result = PasswordValidator.validate(password);
+        List<String> actual = result.getReasons();
+
+        //THEN
+        assertEquals(expected, actual);
+        assertFalse(result.isValid());
+
+        // Kurzvariante
+        // assertEquals(expected, PasswordValidator.validate("Passwort1").getReasons());
+        // assertFalse(PasswordValidator.validate("Passwort1").isValid());
+    }
 }

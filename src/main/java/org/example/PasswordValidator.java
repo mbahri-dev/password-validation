@@ -3,6 +3,7 @@ package org.example;
 import java.util.Locale;
 import java.util.Set;
 import java.security.SecureRandom;
+import java.util.List;
 
 public final class PasswordValidator {
 
@@ -153,6 +154,11 @@ public final class PasswordValidator {
         } while (!isValid(password));
 
         return password;
+    }
+
+    //Errors
+    public static ValidationResult validate(String password) {
+        return new ValidationResult(List.of());
     }
 
 }
