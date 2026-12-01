@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.Locale;
+import java.util.Set;
 
 public final class PasswordValidator {
 
@@ -59,18 +60,12 @@ public final class PasswordValidator {
             return false;
         }
 
-        String[] commonPasswords = {"password", "passwort1", "12345678", "aa345678"};
-
         String normalizedPassword = password.trim().toLowerCase(Locale.ROOT);
 
-        for (String commonPassword : commonPasswords) {
-            if (normalizedPassword.equals(commonPassword)) {
-                return true;
-            }
-        }
-
-        return false;
+        return COMMON_PASSWORDS.contains(normalizedPassword);
     }
+
+    private static final Set<String> COMMON_PASSWORDS = Set.of("password", "passwort1", "12345678", "aa345678");
 
     //public static boolean containsSpecialChar(String password, String allowed)
 
