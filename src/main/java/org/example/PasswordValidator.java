@@ -37,30 +37,11 @@ public final class PasswordValidator {
     }
 
     public static boolean containsUpperAndLower(String password) {
-        if (password == null) {
+        if (!containsUpperCase(password)) {
             return false;
         }
 
-        boolean hasUpper = false;
-        boolean hasLower = false;
-
-        char[] chars = password.toCharArray();
-
-        for (char c : chars) {
-            if (Character.isUpperCase(c)) {
-                hasUpper = true;
-            }
-
-            if (Character.isLowerCase(c)) {
-                hasLower = true;
-            }
-
-            if (hasUpper && hasLower) {
-                return true;
-            }
-        }
-
-        return hasUpper && hasLower;
+        return containsLowerCase(password);
     }
 
     public static boolean isCommonPassword(String password) {
@@ -174,14 +155,12 @@ public final class PasswordValidator {
             reasons.add("Mindestens eine Ziffer fehlt.");
         }
 
-        if (!containsUpperAndLower(password)) {
-            if (password.equals(password.toLowerCase(Locale.ROOT))) {
-                reasons.add("Mindestens ein Großbuchstabe fehlt.");
-            }
+        if (!containsUpperCase(password)) {
+            reasons.add("Mindestens ein Großbuchstabe fehlt.");
+        }
 
-            if (password.equals(password.toUpperCase(Locale.ROOT))) {
-                reasons.add("Mindestens ein Kleinbuchstabe fehlt.");
-            }
+        if (!containsLowerCase(password)) {
+            reasons.add("Mindestens ein Kleinbuchstabe fehlt.");
         }
 
         if (isCommonPassword(password)) {
@@ -193,6 +172,38 @@ public final class PasswordValidator {
         }
 
         return new ValidationResult(reasons);
+    }
+
+    private static boolean containsUpperCase(String password) {
+        if (password == null) {
+            return false;
+        }
+
+        char[] chars = password.toCharArray();
+
+        for (char c : chars) {
+            if (Character.isUpperCase(c)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static boolean containsLowerCase(String password) {
+        if (password == null) {
+            return false;
+        }
+
+        char[] chars = password.toCharArray();
+
+        for (char c : chars) {
+            if (Character.isLowerCase(c)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }
