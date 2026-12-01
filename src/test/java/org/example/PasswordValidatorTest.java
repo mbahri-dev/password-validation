@@ -340,7 +340,56 @@ class PasswordValidatorTest {
 
 
     //containsSpecialChar Tests----------------------------------------------------
+    @Test
+    void containsSpecialChar_shouldReturnFalse_whenPasswordHasNoSpecialChar() {
+        //GIVEN
+        boolean expected = false;
+        String password = "Abcdefg1";
+        String allowed = "!@#$%^&*?_-+";
 
+        //WHEN
+        boolean actual = PasswordValidator.containsSpecialChar(password, allowed);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsSpecialChar("Abcdefg1", "!@#$%^&*?_-+"));
+    }
+
+    @Test
+    void containsSpecialChar_shouldReturnTrue_whenPasswordHasAllowedSpecialChar() {
+        //GIVEN
+        boolean expected = true;
+        String password = "Abcdefg1!";
+        String allowed = "!@#$%^&*?_-+";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsSpecialChar(password, allowed);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertTrue(PasswordValidator.containsSpecialChar("Abcdefg1!", "!@#$%^&*?_-+"));
+    }
+
+    @Test
+    void containsSpecialChar_shouldReturnFalse_whenPasswordHasDisallowedSpecialChar() {
+        //GIVEN
+        boolean expected = false;
+        String password = "Abcdefg1.";
+        String allowed = "!@#$%^&*?_-+";
+
+        //WHEN
+        boolean actual = PasswordValidator.containsSpecialChar(password, allowed);
+
+        //THEN
+        assertEquals(expected, actual);
+
+        // Kurzvariante
+        // assertFalse(PasswordValidator.containsSpecialChar("Abcdefg1.", "!@#$%^&*?_-+"));
+    }
 
     //isValid Tests----------------------------------------------------
     @Test

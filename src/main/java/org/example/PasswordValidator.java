@@ -69,7 +69,9 @@ public final class PasswordValidator {
 
     private static final Set<String> COMMON_PASSWORDS = Set.of("password", "passwort1", "12345678", "aa345678");
 
-    //public static boolean containsSpecialChar(String password, String allowed)
+    public static boolean containsSpecialChar(String password, String allowed) {
+        return true;
+    }
 
     public static boolean isValid(String password) {
         if (!hasMinLength(password, MIN_PASSWORD_LENGTH)) {
