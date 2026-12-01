@@ -6,6 +6,7 @@ import java.util.Set;
 public final class PasswordValidator {
 
     private static final int MIN_PASSWORD_LENGTH = 8;
+    private static final String ALLOWED_SPECIAL_CHARS = "!@#$%^&*?_-+";
 
     public static boolean hasMinLength(String password, int min) {
         if (password == null) {
@@ -99,6 +100,10 @@ public final class PasswordValidator {
         }
 
         if (isCommonPassword(password)) {
+            return false;
+        }
+
+        if (!containsSpecialChar(password, ALLOWED_SPECIAL_CHARS)) {
             return false;
         }
 
