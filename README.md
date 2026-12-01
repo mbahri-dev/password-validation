@@ -4,7 +4,7 @@ Ein Java-Maven-Projekt zur Passwortvalidierung und
 Passwortgenerierung, entwickelt mit Test-Driven
 Development (TDD) und JUnit 6.
 
-![Java CI with Maven](https://github.com/mbahri-dev/password-validation/actions/workflows/ci.yml/badge.svg)
+[![Java CI with Maven](https://github.com/mbahri-dev/password-validation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mbahri-dev/password-validation/actions/workflows/ci.yml)
 
 ## Passwort-Policy
 
@@ -38,7 +38,7 @@ Die JAR-Datei befindet sich anschließend im Ordner `target/`.
 ## Programm starten
 
 ```bash
-java -cp target/password-validation-1.0-SNAPSHOT.jar org.example.Main
+java -cp target/password-validation-1.0.0.jar org.example.Main
 ```
 
 ## Beispiel-Aufrufe
