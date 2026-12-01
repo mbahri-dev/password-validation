@@ -2,8 +2,9 @@ package org.example;
 
 import java.util.Locale;
 import java.util.Set;
-import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.List;
+import java.security.SecureRandom;
 
 public final class PasswordValidator {
 
@@ -158,7 +159,40 @@ public final class PasswordValidator {
 
     //Errors
     public static ValidationResult validate(String password) {
-        return new ValidationResult(List.of());
+        List<String> reasons = new ArrayList<>();
+
+        if (password == null) {
+            reasons.add("Passwort darf nicht nichts sein.");
+            return new ValidationResult(reasons);
+        }
+
+        if (!hasMinLength(password, MIN_PASSWORD_LENGTH)) {
+            reasons.add("Passwort ist zu kurz.");
+        }
+
+        if (!containsDigit(password)) {
+            reasons.add("Mindestens eine Ziffer fehlt.");
+        }
+
+        if (!containsUpperAndLower(password)) {
+            if (password.equals(password.toLowerCase(Locale.ROOT))) {
+                reasons.add("Mindestens ein Großbuchstabe fehlt.");
+            }
+
+            if (password.equals(password.toUpperCase(Locale.ROOT))) {
+                reasons.add("Mindestens ein Kleinbuchstabe fehlt.");
+            }
+        }
+
+        if (isCommonPassword(password)) {
+            reasons.add("Passwort ist zu unsicher.");
+        }
+
+        if (!containsSpecialChar(password, ALLOWED_SPECIAL_CHARS)) {
+            reasons.add("Mindestens ein Sonderzeichen fehlt.");
+        }
+
+        return new ValidationResult(reasons);
     }
 
 }

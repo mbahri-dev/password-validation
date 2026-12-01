@@ -643,7 +643,7 @@ class PasswordValidatorTest {
     void validate_shouldReturnReasons_whenPasswordIsCommonAndHasNoSpecialChar() {
         //GIVEN
         List<String> expected = List.of(
-                "Passwort ist zu häufig.",
+                "Passwort ist zu unsicher.",
                 "Mindestens ein Sonderzeichen fehlt."
         );
 
