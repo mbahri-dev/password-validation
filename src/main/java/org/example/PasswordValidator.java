@@ -70,6 +70,22 @@ public final class PasswordValidator {
     //public static boolean containsSpecialChar(String password, String allowed)
 
     public static boolean isValid(String password) {
+        if (!hasMinLength(password, 8)) {
+            return false;
+        }
+
+        if (!containsDigit(password)) {
+            return false;
+        }
+
+        if (!containsUpperAndLower(password)) {
+            return false;
+        }
+
+        if (isCommonPassword(password)) {
+            return false;
+        }
+
         return true;
     }
 
