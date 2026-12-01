@@ -43,6 +43,10 @@ public final class PasswordValidator {
             if (Character.isLowerCase(c)) {
                 hasLower = true;
             }
+
+            if (hasUpper && hasLower) {
+                return true;
+            }
         }
 
         return hasUpper && hasLower;
