@@ -5,6 +5,8 @@ import java.util.Set;
 
 public final class PasswordValidator {
 
+    private static final int MIN_PASSWORD_LENGTH = 8;
+
     public static boolean hasMinLength(String password, int min) {
         if (password == null) {
             return false;
@@ -70,7 +72,7 @@ public final class PasswordValidator {
     //public static boolean containsSpecialChar(String password, String allowed)
 
     public static boolean isValid(String password) {
-        if (!hasMinLength(password, 8)) {
+        if (!hasMinLength(password, MIN_PASSWORD_LENGTH)) {
             return false;
         }
 
