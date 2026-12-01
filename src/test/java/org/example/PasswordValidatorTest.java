@@ -92,7 +92,7 @@ class PasswordValidatorTest {
         // assertFalse(PasswordValidator.hasMinLength(null, 8));
     }
 
-    //METHODENNAME Tests----------------------------------------------------
+    //containsDigit Tests----------------------------------------------------
     @Test
     void containsDigit_shouldReturnFalse_whenPasswordHasNoDigits() {
         //GIVEN
@@ -156,4 +156,15 @@ class PasswordValidatorTest {
         // Kurzvariante
         // assertTrue(PasswordValidator.containsDigit("12345678"));
     }
+
+    //containsUpperAndLower Tests----------------------------------------------------
+
+
+    //isCommonPassword Tests----------------------------------------------------
+
+
+    //containsSpecialChar Tests----------------------------------------------------
+
+
+    //isValid Tests----------------------------------------------------
 }
