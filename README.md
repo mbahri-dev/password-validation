@@ -15,6 +15,11 @@ Development (TDD) und JUnit 6.
 - Mindestens ein erlaubtes Sonderzeichen
 - Erlaubte Sonderzeichen: !@#$%^&*?_-+
 
+## Voraussetzungen
+
+- Java 21 oder höher zur Programmausführung
+- JDK 27 und Maven für die Entwicklungsumgebung
+
 ## Build
 
 ```bash
