@@ -70,7 +70,19 @@ public final class PasswordValidator {
     private static final Set<String> COMMON_PASSWORDS = Set.of("password", "passwort1", "12345678", "aa345678");
 
     public static boolean containsSpecialChar(String password, String allowed) {
-        return true;
+        if (password == null || allowed == null) {
+            return false;
+        }
+
+        char[] chars = password.toCharArray();
+
+        for (char c : chars) {
+            if (allowed.indexOf(c) >= 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public static boolean isValid(String password) {
